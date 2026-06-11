@@ -1,0 +1,48 @@
+"use client"
+
+import { SwapText } from "@/features/swap-text"
+import Link from "next/link"
+
+export default function MainNav() {
+  return (
+    <nav className="text- flex flex-col gap-12 text-xl font-light md:flex-row md:items-center">
+      <Link href="#services">
+        <SwapText>Услуги</SwapText>
+      </Link>
+      <Link
+        className="text-white hover:underline hover:decoration-white/75 hover:decoration-2 hover:underline-offset-8"
+        href="#about"
+        onClick={() => scrollToSection("#about")}
+      >
+        <SwapText>о нас</SwapText>
+      </Link>
+      <Link
+        className="text-white hover:underline hover:decoration-white/75 hover:decoration-2 hover:underline-offset-8"
+        href="#pricing"
+        onClick={() => scrollToSection("#pricing")}
+      >
+        <SwapText>тарифы</SwapText>
+      </Link>
+      <Link
+        className="text-white hover:underline hover:decoration-white/75 hover:decoration-2 hover:underline-offset-8"
+        href="#contact"
+        onClick={() => scrollToSection("#contact")}
+      >
+        <SwapText>контакты</SwapText>
+      </Link>
+      <Link
+        className="text-white hover:underline hover:decoration-white/75 hover:decoration-2 hover:underline-offset-8"
+        href="/platform"
+      >
+        <SwapText>Платформа</SwapText>
+      </Link>
+      <Link
+        className="text-white hover:underline hover:decoration-white/75 hover:decoration-2 hover:underline-offset-8"
+        href="#faq"
+        onClick={() => scrollToSection("#faq")}
+      >
+        <SwapText>FAQ</SwapText>
+      </Link>
+    </nav>
+  )
+}

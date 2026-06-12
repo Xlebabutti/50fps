@@ -9,12 +9,21 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/shared/ui/sidebar"
-import { ArrowBigDown, FolderKanban, Plus, Radio, Settings } from "lucide-react"
+import {
+  ArrowBigDown,
+  Blocks,
+  Camera,
+  FolderKanban,
+  Plus,
+  Radio,
+  Settings,
+  Users,
+} from "lucide-react"
 import Link from "next/link"
 import { NavMain } from "./nav-main2"
 
 const dataSidebar = {
-  navMain: [
+  navStreams: [
     {
       title: "Трансляции",
       url: "/streams",
@@ -27,14 +36,40 @@ const dataSidebar = {
       match: "/create-stream",
       icon: Plus,
     },
+  ],
+  navProjects: [
     {
       title: "Проекты",
       url: "/projects",
       match: "/projects",
       icon: FolderKanban,
     },
+    {
+      title: "Добавить проект",
+      url: "/create-project",
+      match: "/create-project",
+      icon: Plus,
+    },
+    {
+      title: "Оборудование",
+      url: "/equipment",
+      match: "/equipment",
+      icon: Camera,
+    },
+    {
+      title: "Персонал",
+      url: "/staff",
+      match: "/staff",
+      icon: Users,
+    },
   ],
   navSecondary: [
+    {
+      title: "Интеграции",
+      url: "/integration",
+      match: "/integration",
+      icon: Blocks,
+    },
     {
       title: "Настройки",
       url: "/settings",
@@ -64,7 +99,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarMenu>
 
       <SidebarContent>
-        <NavMain items={dataSidebar.navMain} label="Стримы" />
+        <NavMain items={dataSidebar.navStreams} label="Трансляции" />
+        <NavMain items={dataSidebar.navProjects} label="Проекты" />
         <NavMain items={dataSidebar.navSecondary} label="Администрирование" />
       </SidebarContent>
 

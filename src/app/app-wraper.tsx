@@ -8,11 +8,11 @@ type IAppWrapperProps = {
 
 export function AppWrapper({ sidebar, children, overlay }: IAppWrapperProps) {
   return (
-    <div className="flex h-full min-h-screen bg-background text-foreground">
+    <div className="flex h-full min-h-screen w-full bg-background text-foreground">
       {sidebar}
       {overlay}
       <main className="flex-1 overflow-y-auto">
-        <div className="mx-auto w-full max-w-5xl px-8 py-8">{children}</div>
+        <div className="mx-auto w-full px-6 py-6">{children}</div>
       </main>
     </div>
   )

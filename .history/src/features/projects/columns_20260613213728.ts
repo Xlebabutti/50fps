@@ -1,0 +1,43 @@
+import { ColumnDef } from "@tanstack/react-table"
+import { Employee } from "./data"
+
+interface IGetProjectsTableColumnsProps {}
+
+export function getTasksTableColumns(): ColumnDef<any>[] {
+  return [
+          {
+      id: "select",
+      header: ({ table }) => (
+        <Checkbox
+          aria-label="Select all"
+          className="translate-y-0.5"
+          checked={
+            table.getIsAllPageRowsSelected() ||
+            (table.getIsSomePageRowsSelected() && "indeterminate")
+          }
+          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+        />
+      ),
+      cell: ({ row }) => (
+        <Checkbox
+          aria-label="Select row"
+          className="translate-y-0.5"
+          checked={row.getIsSelected()}
+          onCheckedChange={(value) => row.toggleSelected(!!value)}
+        />
+      ),
+      enableHiding: false,
+      enableSorting: false,
+      size: 40,
+    },
+    {
+      id: "code",
+      accessorKey: "code",
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} label="Task" />
+      ),
+      cell: ({ row }) => <div className="w-20">{row.getValue("code")}</div>,
+      enableSorting: false,
+      enableHiding: false,
+    },]
+}

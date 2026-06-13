@@ -29,7 +29,8 @@
     "**/*.tsx",
     "**/*.mts",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    "src/features/projects/get-projects-table-columns.tsx"
   ],
   "exclude": ["node_modules"]
 }

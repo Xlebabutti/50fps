@@ -1,0 +1,27 @@
+"use client"
+
+import { useReactTable, getCoreRowModel } from "@tanstack/react-table"
+
+import { data } from "./data"
+
+import { DataTable } from "../data-table/data-table"
+import { ProjectsTableActionBar } from "./projects-table-action-bar"
+import { useMemo } from "react"
+import { getProjectsTableColumns } from "./get-projects-table-olumns"
+
+export function ProjectsTable() {
+  const columns = useMemo(() => getProjectsTableColumns(), [])
+
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+  })
+
+  return (
+    <DataTable
+      table={table}
+      menubar={<ProjectsTableActionBar table={table} />}
+    ></DataTable>
+  )
+}

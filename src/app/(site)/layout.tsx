@@ -22,9 +22,7 @@ export default function RootLayout({
 }) {
   return (
     <SidebarProvider>
-      <AppWrapper sidebar={<AppSidebar />} overlay={<SidebarTrigger />}>
-        {children}
-      </AppWrapper>
+      <AppWrapper sidebar={<AppSidebar />}>{children}</AppWrapper>
     </SidebarProvider>
   )
 }

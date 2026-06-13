@@ -1,21 +1,17 @@
 "use client"
 
-import {
-  useReactTable,
-  getCoreRowModel,
-  flexRender,
-} from "@tanstack/react-table"
+import { useReactTable, getCoreRowModel } from "@tanstack/react-table"
 
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/shared/ui/table"
+import { data } from "./data"
 
-export function DataTable({ columns, data }) {
+import { DataTable } from "../data-table/data-table"
+import { ProjectsTableActionBar } from "./projects-table-action-bar"
+import { useMemo } from "react"
+import { getProjectsTableColumns } from "./get-projects-table-columns"
+
+export function ProjectsTable() {
+  const columns = useMemo(() => getProjectsTableColumns(), [])
+
   const table = useReactTable({
     data,
     columns,
@@ -23,33 +19,8 @@ export function DataTable({ columns, data }) {
   })
 
   return (
-    <Table>
-      <TableHeader>
-        {table.getHeaderGroups().map((headerGroup) => (
-          <TableRow key={headerGroup.id}>
-            {headerGroup.headers.map((header) => (
-              <TableHead key={header.id}>
-                {flexRender(
-                  header.column.columnDef.header,
-                  header.getContext()
-                )}
-              </TableHead>
-            ))}
-          </TableRow>
-        ))}
-      </TableHeader>
-
-      <TableBody>
-        {table.getRowModel().rows.map((row) => (
-          <TableRow key={row.id}>
-            {row.getVisibleCells().map((cell) => (
-              <TableCell key={cell.id}>
-                {flexRender(cell.column.columnDef.cell, cell.getContext())}
-              </TableCell>
-            ))}
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+    <DataTable table={table} menubar={<ProjectsTableActionBar table={table} />}>
+      children
+    </DataTable>
   )
 }

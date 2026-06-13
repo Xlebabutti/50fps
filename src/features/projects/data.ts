@@ -9,23 +9,23 @@ export type Employee = {
 export const data: Employee[] = [
   {
     id: "1",
-    name: "Козлов Вадим Юрьевич",
-    email: "ivan@mail.com",
-    role: "Admin",
-    status: "Active",
+    name: "FSA",
+    description:
+      "профессиональный российский турнир-Гран-при по джиу-джитсу и грэпплингу",
+    status: "турнир 43",
   },
   {
     id: "2",
-    name: "Малахов Даниил Сергеевич",
-    email: "petr@mail.com",
-    role: "Employee",
-    status: "Inactive",
+    name: "Top Dog",
+    description:
+      "лига кулачных боев, основанная в конце 2019 года Данилом «Регбистом» Алеевым",
+    status: "турнир 43",
   },
+
   {
     id: "3",
-    name: "Артём",
-    email: "petr@mail.com",
-    role: "Продюсер",
-    status: "Inactive",
+    name: "КСТ",
+    description: "какая-то дичь",
+    status: "скоро",
   },
 ]

@@ -3,7 +3,7 @@ import { Geist, Geist_Mono, IBM_Plex_Sans } from "next/font/google"
 import "./globals.css"
 
 import { cn } from "@/shared/lib/utils"
-import { AppProvider } from "./providers"
+import { AppProvider } from "./_providers"
 import { AppHeader } from "@/widgets/app-sidebar/app-header/app-header"
 
 const ibmPlexSansHeading = IBM_Plex_Sans({

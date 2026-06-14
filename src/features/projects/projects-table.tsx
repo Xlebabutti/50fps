@@ -2,12 +2,12 @@
 
 import { useReactTable, getCoreRowModel } from "@tanstack/react-table"
 
-import { data } from "./data"
+import { data } from "./vm/data"
 
 import { DataTable } from "../data-table/data-table"
-import { ProjectsTableActionBar } from "./projects-table-action-bar"
+import { ProjectsTableActionBar } from "./ui/projects-table-action-bar"
 import { useMemo } from "react"
-import { getProjectsTableColumns } from "./get-projects-table-columns"
+import { getProjectsTableColumns } from "./vm/get-projects-table-columns"
 
 export function ProjectsTable() {
   const columns = useMemo(() => getProjectsTableColumns(), [])

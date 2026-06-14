@@ -29,7 +29,8 @@ export function getProjectsTableColumns(): ColumnDef<any>[] {
       ),
       enableHiding: false,
       enableSorting: false,
-      size: 10,
+      size: 40,
+      maxSize 40
     },
     {
       id: "name",
@@ -52,7 +53,6 @@ export function getProjectsTableColumns(): ColumnDef<any>[] {
       ),
       enableSorting: false,
       enableHiding: false,
-      size: 100,
     },
     {
       id: "status",

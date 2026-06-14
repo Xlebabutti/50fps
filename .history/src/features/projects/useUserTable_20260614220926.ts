@@ -14,7 +14,7 @@ import {
   type RowSelectionState,
 } from "@tanstack/react-table"
 import { useState } from "react"
-import { userColumns, type User } from "./get-projects-table-columns.js"
+import { userColumns, type User } from "./vm/get-projects-table-columns.js"
 
 export function useUserTable(data: User[]) {
   // Controlled state

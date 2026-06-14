@@ -11,7 +11,7 @@ import {
   TableRow,
 } from "@/shared/ui/table"
 import { cn } from "@/shared/lib/utils"
-import { getColumnPinningStyle } from "./data-table2"
+import { getColumnPinningStyle } from "./vm/get-column-pinning-style"
 
 interface DataTableProps<TData> extends React.ComponentProps<"div"> {
   table: TanstackTable<TData>
@@ -66,6 +66,9 @@ export function DataTable<TData>({
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}
+                      className={cn("relative", {
+                        grow: cell.column.id !== "select",
+                      })}
                       style={{
                         ...getColumnPinningStyle({ column: cell.column }),
                       }}
@@ -91,7 +94,7 @@ export function DataTable<TData>({
           </TableBody>
         </Table>
       </div>
-      <div className="flex flex-col gap-2.5">{menubar}</div>
+      <div className="">{menubar}</div>
     </div>
   )
 }

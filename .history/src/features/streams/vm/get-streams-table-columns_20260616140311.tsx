@@ -1,0 +1,102 @@
+"use client"
+
+import { ColumnDef } from "@tanstack/react-table"
+import { DataTableColumnHeader } from "../../data-table/data-table-column-header"
+import { Checkbox } from "@/shared/ui/checkbox"
+
+import { CalendarIcon } from "lucide-react"
+
+import { formatDate } from "@/shared/lib/format-date"
+
+import { DataTableRowActions } from "@/features/data-table/data-table-row-actions"
+import { Stream } from "../types"
+
+export function getStreamsTableColumns(): ColumnDef<Stream>[] {
+  return [
+    {
+      id: "select",
+      header: ({ table }) => (
+        <Checkbox
+          aria-label="Select all"
+          className="translate-y-0.5"
+          checked={
+            table.getIsAllPageRowsSelected() ||
+            (table.getIsSomePageRowsSelected() && "indeterminate")
+          }
+          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+        />
+      ),
+      cell: ({ row }) => (
+        <Checkbox
+          aria-label="Select row"
+          className="translate-y-0.5"
+          checked={row.getIsSelected()}
+          onCheckedChange={(value) => row.toggleSelected(!!value)}
+        />
+      ),
+      enableHiding: false,
+      enableSorting: false,
+      size: 40,
+    },
+    {
+      id: "name",
+      accessorKey: "name",
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} label="Название" />
+      ),
+      cell: ({ row }) => <div className="w-1.5">{row.getValue("name")}</div>,
+      enableSorting: false,
+      enableHiding: false,
+    },
+    {
+      id: "description",
+      accessorKey: "description",
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} label="Описание" />
+      ),
+      cell: ({ row }) => (
+        <div className="w-20">{row.getValue("description")}</div>
+      ),
+      enableSorting: false,
+      enableHiding: false,
+      size: 400,
+    },
+
+    {
+      id: "status",
+      accessorKey: "status",
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} label="Статус" />
+      ),
+      cell: ({ row }) => {
+        return (
+          <div className="py-1 [&>svg]:size-3.5">
+            <span className="capitalize">{row.getValue("status")}</span>
+          </div>
+        )
+      },
+      enableColumnFilter: true,
+    },
+    {
+      id: "createdAt",
+      accessorKey: "createdAt",
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} label="Дата создания" />
+      ),
+      cell: ({ cell }) => formatDate(cell.getValue<Date>()),
+      meta: {
+        label: "Created At",
+        variant: "dateRange",
+        icon: CalendarIcon,
+      },
+      enableColumnFilter: true,
+    },
+    {
+      id: "actions",
+      cell: ({ row }) => (
+        <DataTableRowActions row={row} onEdit={() => {}} onDelete={() => {}} />
+      ),
+      size: 50,
+    },
+  ]
+}

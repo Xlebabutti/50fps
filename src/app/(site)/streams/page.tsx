@@ -1,3 +1,5 @@
+import { StreamsTable } from "@/features/streams/streams-table"
+
 export default function Page() {
-  return <div className="flex">stream</div>
+  return <StreamsTable />
 }

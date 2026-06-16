@@ -13,6 +13,7 @@ import {
   ArrowBigDown,
   Blocks,
   Camera,
+  DollarSign,
   FolderKanban,
   Plus,
   Radio,
@@ -31,24 +32,10 @@ const dataSidebar = {
       icon: Radio,
     },
     {
-      title: "Создать трансляцию",
-      url: "/create-stream",
-      match: "/create-stream",
-      icon: Plus,
-    },
-  ],
-  navProjects: [
-    {
-      title: "Проекты",
-      url: "/projects",
-      match: "/projects",
-      icon: FolderKanban,
-    },
-    {
-      title: "Добавить проект",
-      url: "/create-project",
-      match: "/create-project",
-      icon: Plus,
+      title: "Сметы",
+      url: "/estimate",
+      match: "/estimate",
+      icon: DollarSign,
     },
     {
       title: "Оборудование",
@@ -61,6 +48,14 @@ const dataSidebar = {
       url: "/staff",
       match: "/staff",
       icon: Users,
+    },
+  ],
+  navDevelopment: [
+    {
+      title: "Проекты",
+      url: "/projects",
+      match: "/projects",
+      icon: FolderKanban,
     },
   ],
   navSecondary: [
@@ -100,7 +95,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
       <SidebarContent>
         <NavMain items={dataSidebar.navStreams} label="Трансляции" />
-        <NavMain items={dataSidebar.navProjects} label="Проекты" />
+        <NavMain items={dataSidebar.navDevelopment} label="Разработка" />
         <NavMain items={dataSidebar.navSecondary} label="Администрирование" />
       </SidebarContent>
 

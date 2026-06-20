@@ -1,92 +1,103 @@
+"use client"
+
+import { useEffect, useState } from "react"
+import { io } from "socket.io-client"
+
+const socket = io("http://localhost:4000")
+
+type Erg = {
+  lane: number
+  meters: number
+  pace: number
+  spm: number
+  watts: number
+  time: number
+}
+
 export default function Page() {
+  const [rows, setRows] = useState<Erg[]>([])
+
+  useEffect(() => {
+    socket.on("connect", () => {
+      console.log("🟢 connected to race server")
+    })
+
+    socket.on("race:update", (payload) => {
+      const d = payload?.race_data?.data?.[0]
+      if (!d) return
+
+      setRows((prev) => {
+        const filtered = prev.filter((r) => r.lane !== d.lane)
+        const updated = [...filtered, d]
+
+        // сортировка по метрам (лидерборд)
+        return updated.sort((a, b) => b.meters - a.meters)
+      })
+    })
+
+    return () => {
+      socket.disconnect()
+    }
+  }, [])
+
   return (
     <div className="flex flex-col gap-8">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Live Race Dashboard
+          </h1>
           <p className="text-sm text-muted-foreground">
-            Overview of your streaming system
+            Real-time Concept2 simulation
           </p>
         </div>
-
-        <a
-          href="/create-stream"
-          className="rounded-lg border px-4 py-2 text-sm font-medium transition-colors hover:bg-muted"
-        >
-          New Stream
-        </a>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        {[
-          { label: "Active Streams", value: "3" },
-          { label: "Projects", value: "12" },
-          { label: "Live Viewers", value: "1,284" },
-        ].map((item) => (
-          <div
-            key={item.label}
-            className="rounded-xl border bg-card p-5 transition-colors hover:bg-muted/40"
-          >
-            <p className="text-sm text-muted-foreground">{item.label}</p>
-            <p className="mt-2 text-2xl font-semibold tracking-tight">
-              {item.value}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      {/* Main Grid */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* Activity */}
-        <div className="rounded-xl border bg-card lg:col-span-2">
-          <div className="border-b p-5">
-            <h2 className="text-sm font-medium">Recent activity</h2>
-          </div>
-
-          <div className="divide-y">
-            {[
-              "Stream #102 started",
-              "Project 'Alpha' updated",
-              "Stream #101 ended",
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="cursor-pointer p-4 text-sm transition-colors hover:bg-muted/40"
-              >
-                {item}
-              </div>
-            ))}
-          </div>
+        <div className="rounded-xl border bg-card p-5">
+          <p className="text-sm text-muted-foreground">Active Athletes</p>
+          <p className="mt-2 text-2xl font-semibold">{rows.length}</p>
         </div>
 
-        {/* Quick panel */}
         <div className="rounded-xl border bg-card p-5">
-          <h2 className="mb-4 text-sm font-medium">Quick actions</h2>
+          <p className="text-sm text-muted-foreground">Leader</p>
+          <p className="mt-2 text-2xl font-semibold">{rows[0]?.lane ?? "-"}</p>
+        </div>
 
-          <div className="flex flex-col gap-2">
-            <a
-              href="/streams"
-              className="rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted"
-            >
-              View streams
-            </a>
+        <div className="rounded-xl border bg-card p-5">
+          <p className="text-sm text-muted-foreground">Total Meters</p>
+          <p className="mt-2 text-2xl font-semibold">
+            {rows.reduce((sum, r) => sum + r.meters, 0).toFixed(0)}
+          </p>
+        </div>
+      </div>
 
-            <a
-              href="/projects"
-              className="rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted"
-            >
-              Open projects
-            </a>
+      {/* Leaderboard */}
+      <div className="rounded-xl border bg-card">
+        <div className="border-b p-5">
+          <h2 className="text-sm font-medium">Live Leaderboard</h2>
+        </div>
 
-            <a
-              href="/settings"
-              className="rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted"
+        <div className="divide-y">
+          {rows.map((r) => (
+            <div
+              key={r.lane}
+              className="flex items-center justify-between p-4 text-sm"
             >
-              Settings
-            </a>
-          </div>
+              <div className="flex gap-4">
+                <span className="font-medium">Lane {r.lane}</span>
+                <span className="text-muted-foreground">{r.meters}m</span>
+              </div>
+
+              <div className="flex gap-4 text-muted-foreground">
+                <span>{r.pace} pace</span>
+                <span>{r.spm} spm</span>
+                <span>{r.watts}W</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>

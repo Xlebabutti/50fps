@@ -1,6 +1,6 @@
 import { Button } from "@/shared/ui/button"
 import { Row } from "@tanstack/react-table"
-import { Ellipsis, MoreHorizontal } from "lucide-react"
+import { Ellipsis } from "lucide-react"
 
 import {
   DropdownMenu,

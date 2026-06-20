@@ -14,6 +14,7 @@ import {
   Blocks,
   Camera,
   DollarSign,
+  File,
   FolderKanban,
   Plus,
   Radio,
@@ -56,6 +57,12 @@ const dataSidebar = {
       url: "/projects",
       match: "/projects",
       icon: FolderKanban,
+    },
+    {
+      title: "Документы",
+      url: "/documents",
+      match: "/documents",
+      icon: File,
     },
   ],
   navSecondary: [
